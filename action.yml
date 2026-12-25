@@ -1,0 +1,49 @@
+name: 'SubprocLock Subprocessor & DPA PR Check'
+description: 'Detect new SaaS and Shadow-AI subprocessors in PRs, generate time-lock env guards, and stage GDPR Art. 28(2) notices.'
+author: 'SubprocLock'
+
+branding:
+  icon: 'lock'
+  color: 'green'
+
+inputs:
+  github-token:
+    description: 'GitHub token with pull-requests:write and contents:read permissions.'
+    required: false
+    default: ${{ github.token }}
+  registry-slug:
+    description: 'Optional SubprocLock hosted registry slug (e.g., acme-cloud) to diff against your active & pending vendor list.'
+    required: false
+    default: ''
+  notice-days:
+    description: 'Customer DPA advance-notice window in days (1-365). Uses your hosted registry window when omitted or set to 30.'
+    required: false
+    default: '30'
+  dpa-clause-text:
+    description: 'Optional verbatim DPA subprocessor notice clause (max 500 chars) quoted inside PR comments.'
+    required: false
+    default: ''
+  fail-on-unregistered:
+    description: 'Set to "true" to fail the CI check when undeclared subprocessors are detected. Defaults to non-blocking ("false").'
+    required: false
+    default: 'false'
+  post-pr-comment:
+    description: 'Upsert a single sticky PR comment (<!-- subproclock-action-comment -->) with time-lock guards and agent prompts.'
+    required: false
+    default: 'true'
+  api-url:
+    description: 'SubprocLock API base URL.'
+    required: false
+    default: 'https://subproclock.com'
+
+outputs:
+  detected-count:
+    description: 'Number of undeclared third-party subprocessors detected in the pull request.'
+  vendors-json:
+    description: 'JSON array of undeclared third-party subprocessors detected in the pull request.'
+  unlock-date:
+    description: 'ISO-8601 date (YYYY-MM-DD) when the configured customer notice window matures.'
+
+runs:
+  using: 'node20'
+  main: 'src/index.mjs'

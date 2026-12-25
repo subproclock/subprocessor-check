@@ -1,0 +1,32 @@
+{
+  "name": "subproclock-mcp",
+  "version": "1.0.0",
+  "description": "SubprocLock GitHub Action PR Subprocessor Gate & Zero-Auth Read-Only MCP Server (GDPR Art. 28(2) & EU DORA)",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://subproclock.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/subproclock/subprocessor-check.git"
+  },
+  "bugs": {
+    "url": "https://github.com/subproclock/subprocessor-check/issues"
+  },
+  "bin": {
+    "subproclock-mcp": "./src/mcp-stdio.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "github-action",
+    "mcp",
+    "model-context-protocol",
+    "gdpr",
+    "subprocessors",
+    "dora",
+    "compliance",
+    "privacy",
+    "devsecops"
+  ]
+}
