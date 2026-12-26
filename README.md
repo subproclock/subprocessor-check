@@ -1,7 +1,6 @@
 # SubprocLock — Subprocessor & DPA PR Check (+ Read-Only MCP Server)
 
-[![Subprocessors Verified by SubprocLock](https://subproclock.com/api/badge/subproclock.svg)](https://subproclock.com/subprocessors)
-[![subproclock/subprocessor-check MCP server](https://glama.ai/mcp/servers/subproclock/subprocessor-check/badges/score.svg)](https://glama.ai/mcp/servers/subproclock/subprocessor-check)
+[![Subprocessors Verified by SubprocLock](https://subproclock.com/api/badge/subproclock.svg)](https://subproclock.com/subprocessors) [![subproclock/subprocessor-check MCP server](https://glama.ai/mcp/servers/subproclock/subprocessor-check/badges/score.svg)](https://glama.ai/mcp/servers/subproclock/subprocessor-check)
 
 Catch new SaaS, cloud, and Shadow-AI data processors (`@anthropic-ai/sdk`, `openai`, `openrouter`, `@posthog/node`, `@pinecone-database/pinecone`, `@sentry/node`, etc.) in GitHub pull requests **before** live customer data flows to an undeclared vendor — and query live subprocessor registries and 30-provider 4th-party chains over MCP.
 

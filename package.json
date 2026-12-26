@@ -1,6 +1,6 @@
 {
   "name": "subproclock-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "SubprocLock GitHub Action PR Subprocessor Gate & Zero-Auth Read-Only MCP Server (GDPR Art. 28(2) & EU DORA)",
   "type": "module",
   "license": "MIT",
